@@ -37,10 +37,7 @@ if qtd_tokens.total_tokens >= LIMITE_TOKENS:
 
 print(f"O modelo selecionado foi: {modelo}")
 
-llm = genai.GenerativeModel(
-    model_name=modelo,
-    system_instruction=prompt_sistema,
-)
+llm = genai.GenerativeModel(model_name=modelo, system_instruction=prompt_sistema)
 
 resposta = llm.generate_content(prompt_usuario)
 print(f"Resposta: {resposta.text}")

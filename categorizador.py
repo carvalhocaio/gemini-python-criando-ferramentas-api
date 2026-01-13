@@ -1,5 +1,4 @@
 import os
-
 import google.generativeai as genai
 from dotenv import load_dotenv
 
@@ -10,23 +9,25 @@ genai.configure(api_key=CHAVE_API_GOOGLE)
 MODELO_ESCOLHIDO = "gemini-2.5-flash"
 
 
-def categorizar_produto(nome_produto: str, lista_categorias_possiveis: list[str]):
+def categorizar_produto(nome_produto, lista_categorias_possiveis):
     prompt_sistema = f"""
         Você é um categorizador de produtos.
         Você deve assumir as categorias presentes na lista abaixo.
+
         # Lista de Categorias Válidas
-        {lista_categorias_possiveis.split(", ")}
-        # Formata Saída
+        {lista_categorias_possiveis.split(",")}
+
+        # Formato da Saída
         Produto: Nome do Produto
         Categoria: apresente a categoria do produto
+        
         # Exemplo de Saída
         Produto: Escova elétrica com recarga solar
         Categoria: Eletrônicos Verdes
     """
 
     llm = genai.GenerativeModel(
-        model_name=MODELO_ESCOLHIDO,
-        system_instruction=prompt_sistema,
+        model_name=MODELO_ESCOLHIDO, system_instruction=prompt_sistema
     )
 
     resposta = llm.generate_content(nome_produto)
