@@ -1,24 +1,63 @@
-# Gemini Python - criando ferramentas com a API
+# Gemini Python - Building Tools with the API
 
-Projeto de estudo que demonstra como criar pequenas ferramentas com a API do Google Gemini usando Python. Os scripts cobrem geracao de texto, classificacao, analise de sentimentos, selecao de modelos por limite de tokens e estimativa de custos.
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Gemini](https://img.shields.io/badge/Google-Gemini-8E75B2?logo=google&logoColor=white)](https://ai.google.dev/)
+[![google-generativeai](https://img.shields.io/badge/google--generativeai-0.8.2-4285F4)](https://pypi.org/project/google-generativeai/)
+[![uv](https://img.shields.io/badge/managed%20with-uv-DE5FE9)](https://docs.astral.sh/uv/)
 
-## Tecnologias usadas
+A study project demonstrating how to build small tools with the Google Gemini API using Python. The scripts cover text generation, classification, sentiment analysis, model selection by token limit, and cost estimation.
 
-- **Python 3.12+**: base do projeto.
-- **google-generativeai**: SDK oficial para acessar os modelos Gemini.
-- **python-dotenv**: carrega variaveis de ambiente a partir de um arquivo `.env`.
-- **Gemini 2.5 Flash / Pro**: modelos usados nos exemplos.
+## Table of Contents
 
-## Como executar
+- [Technologies used](#technologies-used)
+- [Project structure](#project-structure)
+- [What each script does](#what-each-script-does)
+- [How to run](#how-to-run)
+- [Real-world applications](#real-world-applications)
+- [Notes](#notes)
 
-### 1) Requisitos
+## Technologies used
 
-- Python 3.12+ instalado
-- Chave da API Gemini (variavel `GEMINI_API_KEY`)
+- **Python 3.12+**: base of the project.
+- **google-generativeai**: official SDK for accessing Gemini models.
+- **python-dotenv**: loads environment variables from a `.env` file.
+- **Gemini 2.5 Flash / Pro**: models used in the examples.
 
-### 2) Instalar dependencias
+## Project structure
 
-Opcao A (pip):
+```
+.
+├── main.py                 # Generates a product list with brief descriptions
+├── categorizer.py          # Classifies a product into predefined categories
+├── sentiment_analyzer.py   # Summarizes reviews and extracts sentiment/strengths/weaknesses
+├── model_selector.py       # Picks Flash or Pro based on the prompt's token count
+├── token_counter.py        # Shows token limits and estimates cost per response
+└── data/
+    ├── purchase_profile.csv           # Sample customer purchase history
+    ├── reviews-<product>.txt          # Sample product reviews (input)
+    └── response-<product>             # Generated sentiment analysis (output)
+```
+
+## What each script does
+
+| Script | Description |
+| --- | --- |
+| `main.py` | Generates a list of products with a brief description using a system prompt. |
+| `categorizer.py` | Classifies a product into predefined categories (input via terminal). |
+| `sentiment_analyzer.py` | Summarizes reviews and reports overall sentiment, strengths and weaknesses. Reads `data/reviews-<product>.txt` files and saves the result to `data/response-<product>`. |
+| `model_selector.py` | Picks a model based on the token limit and analyzes purchase profiles in `data/purchase_profile.csv`. |
+| `token_counter.py` | Shows token limits and estimates the cost per response. |
+
+## How to run
+
+### 1) Requirements
+
+- Python 3.12+ installed
+- A Gemini API key (`GEMINI_API_KEY` environment variable)
+
+### 2) Install dependencies
+
+Option A (pip):
 
 ```bash
 python -m venv .venv
@@ -27,47 +66,39 @@ pip install -U pip
 pip install .
 ```
 
-Opcao B (uv):
+Option B (uv):
 
 ```bash
 uv sync
 ```
 
-### 3) Configurar a chave da API
+### 3) Set up the API key
 
-Crie um arquivo `.env` na raiz do projeto:
+Create a `.env` file in the project root:
 
 ```env
-GEMINI_API_KEY=sua_chave_aqui
+GEMINI_API_KEY=your_key_here
 ```
 
-### 4) Rodar os exemplos
+### 4) Run the examples
 
 ```bash
 python main.py
-python categorizador.py
-python analisador_sentimentos.py
-python selecionador_modelo.py
-python contador_token.py
+python categorizer.py
+python sentiment_analyzer.py
+python model_selector.py
+python token_counter.py
 ```
 
-## O que cada script faz
+## Real-world applications
 
-- `main.py`: gera uma lista de produtos com uma breve descricao usando um prompt de sistema.
-- `categorizador.py`: classifica um produto em categorias predefinidas (entrada via terminal).
-- `analisador_sentimentos.py`: resume avaliacoes e aponta sentimento geral, pontos fortes e fracos. Espera arquivos `dados/avaliacoes-<produto>.txt` e salva em `dados/resposta-<produto>`.
-- `selecionador_modelo.py`: escolhe o modelo com base no limite de tokens e analisa perfis de compra em `dados/perfil_compra.csv`.
-- `contador_token.py`: mostra limites de tokens e estima custo por resposta.
+- **E-commerce and retail**: automatic product categorization and catalog enrichment.
+- **Customer service and support**: sentiment analysis on reviews and tickets to spot recurring issues.
+- **Marketing**: fast generation of descriptions and segmented campaigns.
+- **Finance and planning**: cost-per-query estimation and routing to the most cost-effective model.
+- **BI and CRM**: customer segmentation based on purchase history.
 
-## Aplicacoes em casos reais
+## Notes
 
-- **E-commerce e retail**: categorizacao automatica de produtos e enriquecimento de catalogo.
-- **Atendimento e suporte**: analise de sentimentos em reviews e tickets para identificar problemas recorrentes.
-- **Marketing**: geracao rapida de descricoes e campanhas segmentadas.
-- **Financas e planejamento**: estimativa de custo por consulta e roteamento para o modelo mais adequado.
-- **BI e CRM**: segmentacao de clientes com base em historico de compras.
-
-## Observacoes
-
-- Ajuste os prompts conforme o seu dominio e regras de negocio.
-- Para producao, considere tratamento de erros, log estruturado e validacao de entrada.
+- Adjust the prompts to fit your domain and business rules.
+- For production use, consider error handling, structured logging, and input validation.

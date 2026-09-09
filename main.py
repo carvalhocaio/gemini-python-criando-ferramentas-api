@@ -4,12 +4,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-CHAVE_API_GOOGLE = os.getenv("GEMINI_API_KEY")
-genai.configure(api_key=CHAVE_API_GOOGLE)
-MODELO_ESCOLHIDO = "gemini-2.5-flash"
+GOOGLE_API_KEY = os.getenv("GEMINI_API_KEY")
+genai.configure(api_key=GOOGLE_API_KEY)
+SELECTED_MODEL = "gemini-2.5-flash"
 
-prompt_sistema = "Liste apenas os nomes dos produtos, e ofereça uma breve descrição."
-configuracao_modelo = {
+system_prompt = "List only the product names, and offer a brief description."
+model_config = {
     "temperature": 0.1,
     "top_p": 1.0,
     "top_k": 64,
@@ -18,12 +18,12 @@ configuracao_modelo = {
 }
 
 llm = genai.GenerativeModel(
-    model_name=MODELO_ESCOLHIDO,
-    system_instruction=prompt_sistema,
-    generation_config=configuracao_modelo,
+    model_name=SELECTED_MODEL,
+    system_instruction=system_prompt,
+    generation_config=model_config,
 )
 
-pergunta = "Liste três produtos de moda sustentável para ir ao shopping"
-resposta = llm.generate_content(pergunta)
+question = "List three sustainable fashion products to wear to the mall"
+response = llm.generate_content(question)
 
-print(f"A resposta gerada para pergunta é: {resposta.text}")
+print(f"The generated response for the question is: {response.text}")

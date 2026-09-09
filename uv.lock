@@ -92,7 +92,7 @@ wheels = [
 ]
 
 [[package]]
-name = "gemini-python-criando-ferramentas-api"
+name = "gemini-python-building-api-tools"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
